@@ -25,13 +25,13 @@ func _arka_plani_yukle() -> void:
 	var dosya_yolu = ""
 	match Global.secilen_kategori:
 		"Animals":
-			dosya_yolu = "res://arkaplan_animals.png"
+			dosya_yolu = "res://images/arkaplan_animals.png"
 		"Farm":
-			dosya_yolu = "res://arkaplan_farm.png"
+			dosya_yolu = "res://images/arkaplan_farm.png"
 		"Forest":
 			dosya_yolu = "res://images/arkaplan_forest.png"
 		"Ocean":
-			dosya_yolu = "res://arkaplan_ocean.png"
+			dosya_yolu = "res://images/arkaplan_ocean.png"
 			
 	if dosya_yolu != "":
 		arka_plan.texture = load(dosya_yolu)
@@ -89,19 +89,10 @@ func ekrani_ayarla() -> void:
 		return
 
 	var ekran_boyutu := get_viewport_rect().size
-
-	var olcek_x := ekran_boyutu.x / TASARIM_BOYUTU.x
-	var olcek_y := ekran_boyutu.y / TASARIM_BOYUTU.y
-
-	var olcek := maxf(olcek_x, olcek_y)
 	var gorsel_boyutu := arka_plan.texture.get_size()
 
-	arka_plan.scale = Vector2(
-		olcek * TASARIM_BOYUTU.x / gorsel_boyutu.x,
-		olcek * TASARIM_BOYUTU.y / gorsel_boyutu.y
-	)
+	# Ekranın hem enini hem boyunu boşluk kalmadan kaplayacak en büyük oranı seç
+	var olcek := maxf(ekran_boyutu.x / gorsel_boyutu.x, ekran_boyutu.y / gorsel_boyutu.y)
 
-	arka_plan.position = ekran_boyutu / 2.0
-
-	oyun_alani.scale = Vector2(olcek_x, olcek_y)
-	oyun_alani.position = Vector2(45.0, 0.0)
+	arka_plan.scale = Vector2(olcek, olcek)
+	arka_plan.position = ekran_boyutu * 0.5

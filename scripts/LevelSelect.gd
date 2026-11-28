@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _on_play_pressed() -> void:
 	print("PLAY BUTONUNA TIKLANDI!")
-	get_tree().change_scene_to_file(GAME_SCENE)
+	get_tree().call_deferred("change_scene_to_packed", Global.SAHNE_GAME)
 
 
 func _on_home_pressed() -> void:

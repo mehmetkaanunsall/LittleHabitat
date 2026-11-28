@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbct85t7ibhko"
-path="res://.godot/imported/bear3.jpeg-d608eb9c696e48d0b6cce2b693073416.ctex"
+uid="uid://crollcucgpnam"
+path="res://.godot/imported/clownfish.png-3424a20b69570f39b10fad54bc1eaff5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animals/bear3.jpeg"
-dest_files=["res://.godot/imported/bear3.jpeg-d608eb9c696e48d0b6cce2b693073416.ctex"]
+source_file="res://assets/animals/clownfish.png"
+dest_files=["res://.godot/imported/clownfish.png-3424a20b69570f39b10fad54bc1eaff5.ctex"]
 
 [params]
 

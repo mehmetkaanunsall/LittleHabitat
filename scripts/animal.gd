@@ -1,4 +1,3 @@
-
 class_name Animal
 extends Area2D
 
@@ -26,6 +25,11 @@ func _ready() -> void:
 	add_to_group("animals")
 
 
+func konumu_guncelle(yeni_konum: Vector2) -> void:
+	position = yeni_konum
+	baslangic_konumu = yeni_konum
+
+
 func _input(event: InputEvent) -> void:
 	if tamamlandi:
 		return
@@ -37,7 +41,6 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event.pressed:
-		# Aynı anda yalnızca bir hayvan sürüklensin.
 		for hayvan in get_tree().get_nodes_in_group("animals"):
 			if hayvan != self and hayvan.surukleniyor:
 				return
@@ -101,20 +104,10 @@ func yuva_kontrol() -> void:
 
 	elif collision_shape.shape is CapsuleShape2D:
 		var shape = collision_shape.shape as CapsuleShape2D
-		var yari_yukseklik = maxf(
-			0.0,
-			shape.height / 2.0 - shape.radius
-		)
-		var en_yakin_y = clampf(
-			yerel_fare.y,
-			-yari_yukseklik,
-			yari_yukseklik
-		)
+		var yari_yukseklik = maxf(0.0, shape.height / 2.0 - shape.radius)
+		var en_yakin_y = clampf(yerel_fare.y, -yari_yukseklik, yari_yukseklik)
 		var en_yakin_nokta = Vector2(0, en_yakin_y)
-		yuvada_mi = (
-			yerel_fare.distance_to(en_yakin_nokta)
-			<= shape.radius
-		)
+		yuvada_mi = yerel_fare.distance_to(en_yakin_nokta) <= shape.radius
 
 	else:
 		push_warning(name + ": Desteklenmeyen yuva sekli.")
@@ -126,8 +119,8 @@ func yuva_kontrol() -> void:
 		print("YANLIS YUVA! Beklenen yuva: ", yuva.name)
 		return
 
-	
-	global_position = yuva.global_position + yerlesim_ofseti
+	var ekran_olcegi := minf(get_viewport_rect().size.x / 1280.0, get_viewport_rect().size.y / 720.0)
+	global_position = yuva.global_position + (yerlesim_ofseti * ekran_olcegi)
 	z_index = 100
 	tamamlandi = true
 	ses_cal(dogru_ses)
@@ -136,13 +129,9 @@ func yuva_kontrol() -> void:
 
 	if tum_hayvanlar_tamamlandi():
 		geri_bildirim_goster(celebration_texture)
-		get_tree().call_group(
-			"game_manager",
-	        "oyun_tamamlandi"
-		)
+		get_tree().call_group("game_manager", "oyun_tamamlandi")
 	else:
 		geri_bildirim_goster(correct_texture)
-
 
 
 func tum_hayvanlar_tamamlandi() -> bool:
@@ -176,10 +165,7 @@ func geri_bildirim_goster(gorsel: Texture2D) -> void:
 			eski_tween.kill()
 
 	var goruntu_boyutu = get_viewport_rect().size
-	var oran = minf(
-		goruntu_boyutu.x / 1280.0,
-		goruntu_boyutu.y / 720.0
-	)
+	var oran = minf(goruntu_boyutu.x / 1280.0, goruntu_boyutu.y / 720.0)
 	oran = clampf(oran, 0.5, 1.0)
 
 	feedback_image.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
@@ -197,45 +183,26 @@ func geri_bildirim_goster(gorsel: Texture2D) -> void:
 	var tween = feedback_image.create_tween()
 	feedback_image.set_meta("feedback_tween", tween)
 
-	tween.tween_property(
-		feedback_image,
-		"scale",
-		Vector2.ONE,
-		0.3
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(feedback_image, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
 
-	if not is_instance_valid(feedback_image):
-		return
-
-	if int(feedback_image.get_meta("feedback_token", 0)) != token:
+	if not is_instance_valid(feedback_image) or int(feedback_image.get_meta("feedback_token", 0)) != token:
 		return
 
 	await get_tree().create_timer(0.8).timeout
 
-	if not is_instance_valid(feedback_image):
-		return
-
-	if int(feedback_image.get_meta("feedback_token", 0)) != token:
+	if not is_instance_valid(feedback_image) or int(feedback_image.get_meta("feedback_token", 0)) != token:
 		return
 
 	var fade = feedback_image.create_tween()
 	feedback_image.set_meta("feedback_tween", fade)
 
-	fade.tween_property(
-		feedback_image,
-		"modulate:a",
-		0.0,
-		0.25
-	)
+	fade.tween_property(feedback_image, "modulate:a", 0.0, 0.25)
 
 	await fade.finished
 
-	if not is_instance_valid(feedback_image):
-		return
-
-	if int(feedback_image.get_meta("feedback_token", 0)) != token:
+	if not is_instance_valid(feedback_image) or int(feedback_image.get_meta("feedback_token", 0)) != token:
 		return
 
 	feedback_image.visible = false

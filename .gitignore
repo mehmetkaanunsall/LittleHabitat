@@ -4,3 +4,4 @@
 # Exported Android APK files
 *.apk
 *.aab
+*.idsig

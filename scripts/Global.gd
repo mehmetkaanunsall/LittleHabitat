@@ -362,6 +362,7 @@ func ilerlemeyi_kaydet() -> void:
 		config.set_value("Ilerleme", kategori, acik_seviyeler[kategori])
 	config.save(KAYIT_YOLU)
 
+
 func ilerlemeyi_yukle() -> void:
 	var config := ConfigFile.new()
 	if config.load(KAYIT_YOLU) == OK:

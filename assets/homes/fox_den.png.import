@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgrpxn7qlxr63"
-path="res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.ctex"
+path.s3tc="res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.s3tc.ctex"
+path.etc2="res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/homes/fox_den.png"
-dest_files=["res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.ctex"]
+dest_files=["res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.s3tc.ctex", "res://.godot/imported/fox_den.png-36c35f3f8fba42af6a97ab4fde595ed4.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

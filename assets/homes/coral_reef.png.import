@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jf8cdwipl5hy"
-path="res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.ctex"
+path.s3tc="res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.s3tc.ctex"
+path.etc2="res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/homes/coral_reef.png"
-dest_files=["res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.ctex"]
+dest_files=["res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.s3tc.ctex", "res://.godot/imported/coral_reef.png-9617a30a25bb3c7912a0ddfda02d2e19.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -94,6 +94,8 @@ func _seviye_verilerini_yukle() -> void:
 		var yol: String = veri["image"]
 		if ResourceLoader.exists(yol):
 			yuva_dugumleri[i].texture = Global.on_bellek_dokular.get(yol, load(yol))
+		else:
+			push_warning("YUVA BULUNAMADI: " + yol)
 			
 		# Doku değişse de değişmese de taşmayı önlemek için açık tiplerle ölçekle:
 		if yuva_dugumleri[i].texture:
@@ -120,6 +122,8 @@ func _seviye_verilerini_yukle() -> void:
 				var yol: String = veri["image"]
 				if ResourceLoader.exists(yol):
 					child.texture = Global.on_bellek_dokular.get(yol, load(yol))
+				else:
+					push_warning("HAYVAN BULUNAMADI: " + yol)
 					
 				# Doku değişse de değişmese de taşmayı önlemek için açık tiplerle ölçekle:
 				if child.texture:

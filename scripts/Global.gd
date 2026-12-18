@@ -192,7 +192,7 @@ var kategoriler = {
 		2: {
 			"animals": [
 				{"id": "bear", "name": "Bear", "image": "res://assets/animals/bear.png", "target_id": "cave", "scale": 1.0},
-				{"id": "squirrel", "name": "Squirrel", "image": "res://assets/animals/squirrel.png", "target_id": "tree_branch", "scale": 1.0},
+				{"id": "squirrel", "name": "Squirrel", "image": "res://assets/animals/squirrel.png", "target_id": "tree_hollow_for_squirrel", "scale": 1.0},
 				{"id": "deer", "name": "Deer", "image": "res://assets/animals/deer.png", "target_id": "meadow", "scale": 1.0}
 			],
 			"habitats": [
@@ -361,7 +361,6 @@ func ilerlemeyi_kaydet() -> void:
 	for kategori in acik_seviyeler.keys():
 		config.set_value("Ilerleme", kategori, acik_seviyeler[kategori])
 	config.save(KAYIT_YOLU)
-
 
 func ilerlemeyi_yukle() -> void:
 	var config := ConfigFile.new()

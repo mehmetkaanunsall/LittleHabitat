@@ -1,7 +1,6 @@
-
 shader_type canvas_item;
 
-uniform float corner_radius = 0.12;
+uniform float corner_radius = 0.10;
 
 void fragment() {
     vec2 uv = UV;
@@ -17,6 +16,6 @@ void fragment() {
 
     float alpha = 1.0 - smoothstep(-1.0, 1.0, distance);
 
-    COLOR = texture(TEXTURE, UV);
+    COLOR = texture(TEXTURE, UV) * COLOR;
     COLOR.a *= alpha;
 }

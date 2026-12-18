@@ -53,8 +53,9 @@ func _dinamik_yerlesim() -> void:
 		var buton := get_node_or_null("%Level" + str(i) + "Button") as Button
 		if buton:
 			var oran: Rect2 = CERCEVE_ORANLARI[i - 1]
+			var kilitli_mi: bool = not Global.seviye_acik_mi(selected_category, i)
 			
-			buton.disabled = (i != 1)
+			buton.disabled = kilitli_mi
 			buton.flat = true
 			buton.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 			buton.position = Vector2(
@@ -65,6 +66,12 @@ func _dinamik_yerlesim() -> void:
 				oran.size.x * bg_alani.size.x,
 				oran.size.y * bg_alani.size.y
 			)
+			
+			# Kilitli seviye kartının hem resmini hem sayısını karart
+			if kilitli_mi:
+				buton.modulate = Color(0.45, 0.45, 0.45, 0.9)
+			else:
+				buton.modulate = Color(1.0, 1.0, 1.0, 1.0)
 			
 			# Eski stil geçersiz kılmalarını temizle
 			buton.remove_theme_stylebox_override("normal")
@@ -87,7 +94,7 @@ func _dinamik_yerlesim() -> void:
 				resim.offset_left = 0.0
 				resim.offset_top = 0.0
 				resim.offset_right = 0.0
-				# Alt ahşap şeridini tüm telefon/tabletlerde dinamik görünür kılmak için yüksekliğin %7'si kadar alttan pay bırak:
+				# Alt ahşap şeridini tüm telefon/tabletlerde dinamik görünür kılmak için alttan pay bırak:
 				resim.offset_bottom = -(buton.size.y * 0.145)
 				
 				# Projede mevcut LevelMenu.gdshader varsa oval köşe için bağla
@@ -106,22 +113,25 @@ func _dinamik_yerlesim() -> void:
 				etiket.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				etiket.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-func _on_level_1_button_pressed() -> void:
+func _seviye_baslat(seviye_no: int) -> void:
 	Global.secilen_kategori = selected_category
-	Global.secilen_seviye = 1
+	Global.secilen_seviye = seviye_no
 	get_tree().change_scene_to_file("res://Game.tscn")
 
+func _on_level_1_button_pressed() -> void:
+	_seviye_baslat(1)
+
 func _on_level_2_button_pressed() -> void:
-	pass
+	_seviye_baslat(2)
 
 func _on_level_3_button_pressed() -> void:
-	pass
+	_seviye_baslat(3)
 
 func _on_level_4_button_pressed() -> void:
-	pass
+	_seviye_baslat(4)
 
 func _on_level_5_button_pressed() -> void:
-	pass
+	_seviye_baslat(5)
 
 func _on_level_6_button_pressed() -> void:
-	pass
+	_seviye_baslat(6)
